@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.localStorage.getItem('theme') === 'light') {
+          document.documentElement.classList.add('light')
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html.light {
+        background: #f6f5f2;
+      }
+    </style>
+    <title>Rahul Vaishnav — Full Stack Web Developer | AI Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Rahul Vaishnav — Full Stack Web Developer & AI Developer building scalable MERN web applications, AI-powered solutions, and interactive 3D digital experiences."
+    />
+    <meta name="theme-color" content="#06060b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rahul Vaishnav — Full Stack Web Developer | AI Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Rahul Vaishnav — Full Stack Web Developer & AI Developer building scalable MERN web applications, AI-powered solutions, and interactive 3D digital experiences."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Rahul Vaishnav — Full Stack Web Developer | AI Developer" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Web Developer & AI Developer — MERN applications, AI-powered solutions, and interactive 3D experiences."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0a0a0b] text-stone-100 antialiased selection:bg-[#c6a87c]/40 selection:text-stone-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
