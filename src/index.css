@@ -90,6 +90,7 @@ body {
   --header-muted: #a8a29e;
   --header-hover: rgb(255 255 255 / 0.07);
   --header-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+  --panel-bg: rgb(16 16 18 / 0.94);
 }
 
 html.light {
@@ -101,6 +102,7 @@ html.light {
   --header-muted: #57534e;
   --header-hover: rgb(28 25 23 / 0.06);
   --header-shadow: 0 10px 40px rgb(28 25 23 / 0.1);
+  --panel-bg: rgb(255 255 255 / 0.96);
 }
 
 .header-shell {
@@ -362,3 +364,313 @@ html.light .bg-black\/20 {
 }
 
 /* Hover states use subtle border/background changes only (per component) */
+
+/* ---------- Chat assistant (floating VICTUS head + panel) ---------- */
+
+.chat-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--header-border);
+  box-shadow: var(--header-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.chat-head-btn {
+  background: var(--header-bg);
+  border: 1px solid var(--header-border);
+  box-shadow: var(--header-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Text on brass surfaces stays dark in both themes */
+.on-brass {
+  color: #292524 !important;
+}
+
+.robot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: robot-blink 4.4s ease-in-out infinite;
+}
+
+.head-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+}
+
+.chat-gesture {
+  will-change: transform;
+}
+
+.gesture-idle {
+  animation: head-bob 2.6s ease-in-out infinite;
+}
+
+.gesture-wave {
+  animation: head-tilt 2.6s ease-in-out infinite;
+}
+
+.gesture-wave .head-arm {
+  animation: head-wave-arm 1.3s ease-in-out infinite;
+}
+
+.gesture-flip {
+  animation: head-flip 1.15s ease-in-out infinite;
+}
+
+.gesture-roll {
+  animation: head-roll 1.15s ease-in-out infinite;
+}
+
+.gesture-jump {
+  animation: head-jump 1.3s ease-in-out infinite;
+}
+
+.gesture-look {
+  animation: head-look 2.6s ease-in-out infinite;
+}
+
+@keyframes head-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes head-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes head-wave-arm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-42deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+  75% {
+    transform: rotate(-42deg);
+  }
+}
+
+@keyframes head-flip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  70%,
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+
+@keyframes head-roll {
+  0% {
+    transform: rotate(0deg);
+  }
+  70%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes head-jump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(-13px);
+  }
+  40% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(-8px);
+  }
+  80% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes head-look {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-6px) rotate(-6deg);
+  }
+  75% {
+    transform: translateX(6px) rotate(6deg);
+  }
+}
+
+@keyframes robot-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gesture-idle,
+  .gesture-wave,
+  .gesture-wave .head-arm,
+  .gesture-flip,
+  .gesture-roll,
+  .gesture-jump,
+  .gesture-look,
+  .robot-eyes {
+    animation: none !important;
+  }
+}
+
+/* Chat polish: gradient header, dotted backdrop, glowing send, aura + ground shadow */
+.chat-panel-header {
+  background: linear-gradient(120deg, rgb(139 124 246 / 0.18), transparent 55%);
+}
+
+.chat-messages-bg {
+  background-image: radial-gradient(rgb(163 163 163 / 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgb(139 124 246 / 0.5);
+  border-radius: 999px;
+}
+
+.chat-user-bubble {
+  background: linear-gradient(135deg, #8b7cf6, #6d5bd0);
+  box-shadow: 0 6px 16px rgb(109 91 208 / 0.32);
+  color: #ffffff;
+}
+
+.chat-send-btn {
+  background: linear-gradient(135deg, #9d8cff, #6d5bd0);
+  box-shadow: 0 6px 18px rgb(109 91 208 / 0.38);
+  color: #ffffff;
+}
+
+.chat-send-btn:hover {
+  box-shadow: 0 8px 24px rgb(109 91 208 / 0.52);
+}
+
+.chat-assistant-bubble {
+  background: linear-gradient(160deg, rgb(139 124 246 / 0.12), rgb(255 255 255 / 0.04));
+  border: 1px solid rgb(139 124 246 / 0.22);
+}
+
+.chat-link {
+  color: #b7a8ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chat-link:hover {
+  opacity: 0.85;
+}
+
+.chat-rich-key {
+  color: #b7a8ff;
+  font-weight: 600;
+}
+
+.chat-num-chip {
+  background: rgb(139 124 246 / 0.18);
+  color: #b7a8ff;
+}
+
+.chat-icon-chip {
+  background: linear-gradient(135deg, #9d8cff, #6d5bd0);
+  color: #ffffff;
+}
+
+html.light .chat-link,
+html.light .chat-rich-key,
+html.light .chat-num-chip {
+  color: #6d5bd0;
+}
+
+.bot-antenna {
+  animation: bot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes bot-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.chat-aura {
+  animation: chat-aura 2.8s ease-out infinite;
+}
+
+@keyframes chat-aura {
+  0% {
+    transform: scale(0.78);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.chat-head-shadow {
+  animation: head-shadow 2.6s ease-in-out infinite;
+}
+
+@keyframes head-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleX(0.7);
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-aura,
+  .chat-head-shadow,
+  .bot-antenna {
+    animation: none !important;
+  }
+}

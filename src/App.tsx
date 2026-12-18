@@ -18,6 +18,7 @@ import { WorkSection } from './components/WorkSection'
 import { TechStackSection } from './components/TechStackSection'
 import { ContactSection } from './components/ContactSection'
 import { ProjectModal } from './components/ProjectModal'
+import { ChatAssistant } from './components/ChatAssistant'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -184,6 +185,9 @@ export function App() {
 
       {/* Project Case Study Modal */}
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+
+      {/* Floating VICTUS chat assistant (bottom-right) */}
+      <ChatAssistant />
     </div>
   )
 }
