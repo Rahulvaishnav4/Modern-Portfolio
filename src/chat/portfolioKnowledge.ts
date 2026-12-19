@@ -259,6 +259,7 @@ function projectAnswer(idHint: string): string | null {
     `${p.number} — ${p.title}${p.role ? ` (Role: ${p.role})` : ''}`,
     p.description,
     `Tech: ${p.tools.join(', ')}`,
+    ...(p.repoUrl ? [`GitHub: ${p.repoUrl}`] : []),
   ].join('\n\n')
 }
 

@@ -674,3 +674,179 @@ html.light .chat-num-chip {
     animation: none !important;
   }
 }
+
+/* ---------- About section (kept deliberately plain) ---------- */
+
+/* Small solid card surface (matches the Experience cards) */
+.about-card-inner {
+  background: rgb(17 17 19 / 0.9);
+}
+
+html.light .about-card-inner {
+  background: rgb(255 255 255 / 0.94);
+}
+
+/* Mobile: near-solid so text stays crisp over the character behind it */
+@media (max-width: 1023px) {
+  .about-card-inner {
+    background: rgb(17 17 19 / 0.96);
+  }
+
+  html.light .about-card-inner {
+    background: rgb(255 255 255 / 0.97);
+  }
+}
+
+/* Serif italic accent words in plain brass (no gradient/shine) */
+.about-accent-word {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  color: #c6a87c;
+}
+
+html.light .about-accent-word {
+  color: #8a6d3b;
+}
+
+/* Offset outline edge behind the About card */
+.about-offset {
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+html.light .about-offset {
+  border-color: rgb(28 25 23 / 0.14);
+}
+
+/* Hover line on the stat tiles */
+.about-stat-line {
+  background: #c6a87c;
+}
+
+html.light .about-stat-line {
+  background: #8a6d3b;
+}
+
+/* ---------- Mines game (liquid glass) ---------- */
+
+.mines-backdrop {
+  background: rgb(3 3 6 / 0.45);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+}
+
+/* Frosted glass panel with a soft specular top edge — shadow kept subtle */
+.mines-panel {
+  background: linear-gradient(
+    150deg,
+    rgb(255 255 255 / 0.13),
+    rgb(255 255 255 / 0.05) 42%,
+    rgb(255 255 255 / 0.09)
+  );
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -1px 0 rgb(255 255 255 / 0.05),
+    0 16px 36px rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  scrollbar-width: none;
+}
+
+.mines-panel::-webkit-scrollbar {
+  display: none;
+}
+
+html.light .mines-panel {
+  background: linear-gradient(
+    150deg,
+    rgb(255 255 255 / 0.72),
+    rgb(255 255 255 / 0.42) 45%,
+    rgb(255 255 255 / 0.58)
+  );
+  border-color: rgb(255 255 255 / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(255 255 255 / 0.35),
+    0 16px 36px rgb(28 25 23 / 0.12);
+}
+
+html.light .mines-backdrop {
+  background: rgb(28 25 23 / 0.3);
+}
+
+/* Raised glass pieces (counters use the inset version below) */
+.mines-raised {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.05));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 4px 10px rgb(0 0 0 / 0.18);
+}
+
+.mines-inset {
+  background: rgb(0 0 0 / 0.22);
+  box-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.35),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* Board cells: glossy raised glass when hidden, dark pressed well when revealed */
+.mines-cell {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.06));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 3px 8px rgb(0 0 0 / 0.2);
+}
+
+.mines-cell.revealed-cell {
+  background: rgb(0 0 0 / 0.42);
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.05);
+}
+
+.mines-cell.is-exploded {
+  background: linear-gradient(145deg, rgb(248 113 113 / 0.75), rgb(185 28 28 / 0.65));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 0 16px rgb(239 68 68 / 0.35);
+}
+
+html.light .mines-raised {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.45));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 3px 8px rgb(28 25 23 / 0.1);
+}
+
+html.light .mines-inset {
+  background: rgb(28 25 23 / 0.07);
+  box-shadow:
+    inset 0 2px 6px rgb(28 25 23 / 0.14),
+    inset 0 -1px 0 rgb(255 255 255 / 0.6);
+}
+
+html.light .mines-cell {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.45));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 1),
+    0 3px 8px rgb(28 25 23 / 0.1);
+}
+
+html.light .mines-cell.revealed-cell {
+  background: rgb(28 25 23 / 0.16);
+  box-shadow:
+    inset 0 3px 8px rgb(28 25 23 / 0.22),
+    inset 0 -1px 0 rgb(255 255 255 / 0.5);
+}
+
+html.light .mines-cell.is-exploded {
+  background: linear-gradient(145deg, rgb(252 165 165 / 0.8), rgb(220 38 38 / 0.55));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 0 14px rgb(220 38 38 / 0.3);
+}
+
+

@@ -134,6 +134,8 @@ export const PROFILE = {
   email: 'rahulvaishnav2550@gmail.com',
   phone: '+91 7877513368',
   phoneHref: 'tel:+917877513368',
+  instagramUrl: 'https://www.instagram.com/webaddicted.in/',
+  facebookUrl: 'https://www.facebook.com/webaddicted9/',
   availability: 'Full Stack Web Developer | AI Developer',
   roles: [
     'FULL STACK WEB DEVELOPER',
@@ -315,7 +317,7 @@ export const PROJECTS: ProjectItem[] = [
         },
       ],
     },
-    repoUrl: 'https://github.com/rahulvaishnav4',
+    repoUrl: 'https://github.com/Rahulvaishnav4/GrowthIdea',
   },
   {
     id: 'smart-interview-portal',
@@ -349,7 +351,7 @@ export const PROJECTS: ProjectItem[] = [
         caption: 'Login / sign-up authentication — create account view',
       },
     ],
-    repoUrl: 'https://github.com/rahulvaishnav4',
+    repoUrl: 'https://github.com/Rahulvaishnav4/Smart-Interview-portal-website',
   },
   {
     id: 'personal-portfolio',
@@ -371,7 +373,7 @@ export const PROJECTS: ProjectItem[] = [
     accentTo: '#7d9dbd',
     imageLabel: 'Personal Portfolio — Preview Slot (16:9)',
     imageSrc: '/projects/personal-portfolio.jpg',
-    repoUrl: 'https://github.com/rahulvaishnav4',
+    repoUrl: 'https://github.com/Rahulvaishnav4/Modern-Portfolio',
   },
   {
     id: 'personal-ai-assistant',
@@ -391,7 +393,7 @@ export const PROJECTS: ProjectItem[] = [
     accentTo: '#8a7f72',
     imageLabel: 'Personal AI Assistant — Preview Slot (16:9)',
     imageSrc: '/projects/personal-ai-assistant.jpg',
-    repoUrl: 'https://github.com/rahulvaishnav4',
+    repoUrl: 'https://github.com/Rahulvaishnav4/Chatbot-AI-assistant',
   },
   {
     id: 'quiz-application',
@@ -411,7 +413,7 @@ export const PROJECTS: ProjectItem[] = [
     accentTo: '#b07a5f',
     imageLabel: 'Quiz Application — Preview Slot (16:9)',
     imageSrc: '/projects/quiz-application.jpg',
-    repoUrl: 'https://github.com/rahulvaishnav4',
+    repoUrl: 'https://github.com/Rahulvaishnav4/Quiz-app',
   },
 ]
 

@@ -1,17 +1,28 @@
 # Dependencies
 node_modules/
 
-# Environment variables
+# Environment variables (never commit real values — .env.example stays tracked)
 .env
-.env.local
+.env.*
+!.env.example
 
 # Build files
 dist/
 build/
+*.tsbuildinfo
+.vite/
+
+# Vercel local state
+.vercel
 
 # Logs
 *.log
+npm-debug.log*
 
 # OS files
 .DS_Store
 Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ImagePlus } from 'lucide-react'
+import { ArrowRight, Code2, ImagePlus } from 'lucide-react'
 import { PROJECTS, type ProjectItem } from '../data/portfolio'
 
 interface WorkSectionProps {
@@ -155,14 +155,28 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                     ))}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectProject(selected)}
-                    className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-stone-100 px-4 py-2 text-sm font-medium text-stone-950 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c6a87c]"
-                  >
-                    Details
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </button>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {selected.repoUrl && (
+                      <a
+                        href={selected.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View ${selected.title} on GitHub`}
+                        title="View on GitHub"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-stone-300 transition-colors hover:border-[#c6a87c]/60 hover:text-stone-50"
+                      >
+                        <Code2 className="h-[18px] w-[18px]" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(selected)}
+                      className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-stone-100 px-4 py-2 text-sm font-medium text-stone-950 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c6a87c]"
+                    >
+                      Details
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
                 </div>
               </motion.article>
             </AnimatePresence>

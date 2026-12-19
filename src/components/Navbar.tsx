@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Copy, Menu, Moon, Sun, X } from 'lucide-react'
+import { Gamepad2, Menu, Moon, Sun, X } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
+import { MinesGameModal } from './MinesGame'
 
 interface NavbarProps {
   onNavigate: (sectionId: string) => void
@@ -20,7 +21,7 @@ const NAV_ITEMS = [
 type Theme = 'dark' | 'light'
 
 export function Navbar({ onNavigate }: NavbarProps) {
-  const [copied, setCopied] = useState(false)
+  const [gameOpen, setGameOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>('hero')
   const [scrolled, setScrolled] = useState(false)
@@ -68,17 +69,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
   }, [])
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      // Clipboard may be restricted in non-HTTPS contexts
-      onNavigate('contact')
-    }
-  }
 
   const handleNavClick = (id: string) => {
     setActiveId(id)
@@ -140,23 +130,17 @@ export function Navbar({ onNavigate }: NavbarProps) {
             ))}
           </div>
 
-          {/* Right cluster: email, theme toggle, mobile menu */}
+          {/* Right cluster: play Mines, theme toggle, mobile menu */}
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
-              onClick={handleCopyEmail}
-              className="header-icon-btn hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-xs xl:inline-flex"
-              title="Click to copy email"
+              onClick={() => setGameOpen(true)}
+              aria-label="Play Mines game"
+              title="Play Mines"
+              className="header-icon-btn inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition-colors hover:text-[#d8c49c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c6a87c] sm:px-3.5"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <span className="header-muted">
-                {copied ? 'Email copied' : PROFILE.email}
-              </span>
-              {copied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-500" />
-              ) : (
-                <Copy className="header-muted h-3.5 w-3.5" />
-              )}
+              <Gamepad2 className="h-4 w-4 text-[#c6a87c]" />
+              <span className="hidden md:inline">Play Mines</span>
             </button>
 
             <button
@@ -223,23 +207,24 @@ export function Navbar({ onNavigate }: NavbarProps) {
               </div>
               <button
                 type="button"
-                onClick={handleCopyEmail}
-                className="header-icon-btn mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs"
+                onClick={() => {
+                  setMobileOpen(false)
+                  setGameOpen(true)
+                }}
+                className="header-icon-btn mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <span className="header-muted">
-                  {copied ? 'Email copied' : PROFILE.email}
-                </span>
-                {copied ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-500" />
-                ) : (
-                  <Copy className="header-muted h-3.5 w-3.5" />
-                )}
+                <Gamepad2 className="h-4 w-4 text-[#c6a87c]" />
+                Play Mines
               </button>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
+
+      {/* Mines game (compact glass panel — opens on demand from the header) */}
+      <AnimatePresence>
+        {gameOpen && <MinesGameModal onClose={() => setGameOpen(false)} />}
+      </AnimatePresence>
     </header>
   )
 }

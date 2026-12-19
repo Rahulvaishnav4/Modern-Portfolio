@@ -48,7 +48,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-[#0a0914] p-6 shadow-[0_28px_80px_rgba(0,0,0,0.7)] focus:outline-none sm:p-8"
+            className="chat-scroll relative max-h-[88vh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-[#0a0914] p-6 shadow-[0_28px_80px_rgba(0,0,0,0.7)] focus:outline-none sm:p-8"
           >
             {/* Close Button */}
             <button
@@ -250,18 +250,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
               <a
-                href={PROFILE.socials[0].href}
+                href={project.repoUrl ?? PROFILE.socials[0].href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-white transition hover:border-[#c6a87c]/50 hover:text-[#d8c49c]"
+                className="inline-flex items-center gap-2 rounded-full bg-stone-100 px-5 py-2.5 text-sm font-medium text-stone-950 transition-colors hover:bg-white"
               >
                 <Code2 className="h-4 w-4" />
-                GitHub — @rahulvaishnav4
+                View on GitHub
               </a>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-full bg-stone-100 px-5 py-2.5 text-sm font-medium text-stone-950 hover:bg-white transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-stone-200 transition-colors hover:border-[#c6a87c]/50 hover:text-stone-50"
               >
                 Continue Exploring
                 <ArrowUpRight className="h-4 w-4" />
