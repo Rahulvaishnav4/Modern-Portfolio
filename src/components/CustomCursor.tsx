@@ -16,6 +16,8 @@ export function CustomCursor() {
     let rx = -100
     let ry = -100
     let rafId = 0
+    let running = false
+    let lastHover = false
 
     const update = () => {
       rx += (pointerState.clientX - rx) * 0.18
@@ -27,21 +29,44 @@ export function CustomCursor() {
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${pointerState.clientX}px, ${pointerState.clientY}px, 0) translate(-50%, -50%)`
       }
+
+      // Stop the loop once the ring settles on the cursor; pointermove
+      // restarts it. Avoids a permanent rAF + style writes while idle.
+      const settled =
+        Math.abs(pointerState.clientX - rx) < 0.5 &&
+        Math.abs(pointerState.clientY - ry) < 0.5
+      if (settled) {
+        running = false
+        rafId = 0
+        return
+      }
       rafId = requestAnimationFrame(update)
+    }
+
+    const kick = () => {
+      if (!running) {
+        running = true
+        rafId = requestAnimationFrame(update)
+      }
     }
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null
       const interactive = Boolean(target?.closest('a, button, input, textarea, [data-interactive="true"]'))
-      setHoverInteractive(interactive)
+      if (interactive !== lastHover) {
+        lastHover = interactive
+        setHoverInteractive(interactive)
+      }
     }
 
     window.addEventListener('mouseover', onOver, { passive: true })
-    rafId = requestAnimationFrame(update)
+    window.addEventListener('pointermove', kick, { passive: true })
+    kick()
 
     return () => {
       cancelAnimationFrame(rafId)
       window.removeEventListener('mouseover', onOver)
+      window.removeEventListener('pointermove', kick)
     }
   }, [])
 

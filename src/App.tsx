@@ -12,6 +12,7 @@ import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { AboutSection } from './components/AboutSection'
 import { ServicesSection } from './components/ServicesSection'
+import { SocialSection } from './components/SocialSection'
 import { ExperienceSection } from './components/ExperienceSection'
 import { CertificationSection } from './components/CertificationSection'
 import { WorkSection } from './components/WorkSection'
@@ -53,22 +54,46 @@ export function App() {
       lenisRef.current = lenis
     }
 
+    // Cache scrollHeight (reading it on every scroll event forces layout).
+    // Recomputed only on resize / load — the events that can change it.
+    let cachedMaxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight,
+    )
+    const refreshMaxScroll = () => {
+      cachedMaxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      )
+    }
+
     const updateProgressVars = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll))
+      const progress = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll))
       scrollSceneState.globalProgress = progress
       document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4))
       syncDomSectionPositions()
     }
 
+    // Both Lenis and the native window scroll fire for the same scroll;
+    // coalesce them into at most one update per animation frame.
+    let scrollRaf = 0
     const onScroll = () => {
-      ScrollTrigger.update()
-      updateProgressVars()
+      if (scrollRaf) return
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0
+        ScrollTrigger.update()
+        updateProgressVars()
+      })
     }
 
     const onResize = () => {
+      refreshMaxScroll()
       syncDomSectionPositions()
       ScrollTrigger.refresh()
+    }
+
+    const onLoad = () => {
+      refreshMaxScroll()
     }
 
     if (lenis) {
@@ -76,6 +101,7 @@ export function App() {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize, { passive: true })
+    window.addEventListener('load', onLoad)
     updateProgressVars()
 
     const tickLenis = (time: number) => {
@@ -109,12 +135,15 @@ export function App() {
         },
       })
 
-      // What I Do -> Experience upward camera ascent
+      // What I Do -> Community upward camera ascent. Exiting on #community
+      // (not #experience) so the pulled-back camera is already settled when
+      // the Community heading arrives — it sits on a clean background
+      // instead of over the zoomed workstation/character.
       gsap.to(scrollSceneState, {
         workstationExit: 1,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#experience',
+          trigger: '#community',
           start: 'top 90%',
           end: 'top 18%',
           scrub: 0.65,
@@ -125,8 +154,10 @@ export function App() {
     return () => {
       ctx.revert()
       gsap.ticker.remove(tickLenis)
+      window.cancelAnimationFrame(scrollRaf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('load', onLoad)
       lenis?.destroy()
       lenisRef.current = null
       unbindPointer()
@@ -155,9 +186,6 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#06060b] text-slate-100">
-      {/* Subtle static texture layer */}
-      <div aria-hidden="true" className="noise-overlay pointer-events-none fixed inset-0 z-[1] opacity-60" />
-
       {/* Persistent Unified 3D World */}
       <SceneCanvas onSceneReady={handleSceneReady} onHoverTech={setHoveredTech} />
 
@@ -175,6 +203,7 @@ export function App() {
         <HeroSection entered={entered} onNavigate={handleNavigate} />
         <AboutSection />
         <ServicesSection />
+        <SocialSection />
         <ExperienceSection />
         <CertificationSection />
         <WorkSection onSelectProject={setSelectedProject} />

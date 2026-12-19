@@ -136,6 +136,9 @@ export const PROFILE = {
   phoneHref: 'tel:+917877513368',
   instagramUrl: 'https://www.instagram.com/webaddicted.in/',
   facebookUrl: 'https://www.facebook.com/webaddicted9/',
+  telegramUrl: 'https://t.me/web_addicted9',
+  /** Collab / promotion inbox shown on every social profile */
+  collabEmail: 'webaddicted9@gmail.com',
   availability: 'Full Stack Web Developer | AI Developer',
   roles: [
     'FULL STACK WEB DEVELOPER',
@@ -174,6 +177,92 @@ export const PROFILE = {
     { label: 'LinkedIn', href: 'https://linkedin.com/in/rahulvaishnav78', handle: '/in/rahulvaishnav78' },
   ],
 }
+
+export interface SocialChannel {
+  id: 'instagram' | 'facebook' | 'telegram'
+  platform: string
+  /** Display name shown on the card */
+  title: string
+  /** Small line under the title (real profile subtitle) */
+  subtitle: string
+  href: string
+  /** Brand colour / gradient used for the ring, icon chip, top bar and CTA */
+  accent: string
+  /** Solid accent for small text (readable on the dark card) */
+  accentText: string
+  /** Darker accent for small text on white cards (light theme) */
+  accentTextLight: string
+  verified?: boolean
+  badgeColor?: string
+  /** Headline number, counted up by GSAP when the section scrolls into view */
+  count: number
+  countFormat: 'k' | 'full'
+  countLabel: string
+  /** One-line proof point under the headline number */
+  detail: string
+  bio: string
+  cta: string
+}
+
+/**
+ * Community profiles (Web Addicted) — figures from the live profiles:
+ * Instagram 373K followers / 576 posts, Facebook 431K followers,
+ * Telegram 39,966 subscribers.
+ */
+export const SOCIAL_CHANNELS: SocialChannel[] = [
+  {
+    id: 'instagram',
+    platform: 'Instagram',
+    title: '@webaddicted.in',
+    subtitle: 'Rahul Vaishnav · 576 posts',
+    href: PROFILE.instagramUrl,
+    accent: 'linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5)',
+    accentText: '#f471b5',
+    accentTextLight: '#be185d',
+    verified: true,
+    badgeColor: '#0095f6',
+    count: 373,
+    countFormat: 'k',
+    countLabel: 'followers',
+    detail: '64.3L views in the last 30 days',
+    bio: 'Helpful coding reels for beginners — web dev, DSA & coding projects.',
+    cta: 'Follow',
+  },
+  {
+    id: 'facebook',
+    platform: 'Facebook',
+    title: 'Web Addicted',
+    subtitle: 'Digital creator',
+    href: PROFILE.facebookUrl,
+    accent: '#1877f2',
+    accentText: '#5ea3f7',
+    accentTextLight: '#1877f2',
+    verified: true,
+    badgeColor: '#848b99',
+    count: 431,
+    countFormat: 'k',
+    countLabel: 'followers',
+    detail: 'Coding reels on web dev & DSA',
+    bio: 'Beginner-friendly coding reels — web dev, DSA & coding projects.',
+    cta: 'Follow page',
+  },
+  {
+    id: 'telegram',
+    platform: 'Telegram',
+    title: 'Webaddicted.in',
+    subtitle: 'Public channel',
+    href: PROFILE.telegramUrl,
+    accent: 'linear-gradient(135deg, #2aabee, #229ed9)',
+    accentText: '#4fc3f7',
+    accentTextLight: '#0284c7',
+    count: 39966,
+    countFormat: 'full',
+    countLabel: 'subscribers',
+    detail: 'Resources, updates & collabs',
+    bio: 'Web and app dreams? Message me — let’s make them real.',
+    cta: 'Join channel',
+  },
+]
 
 export const SERVICES: ServiceItem[] = [
   {

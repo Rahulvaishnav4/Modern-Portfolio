@@ -19,7 +19,7 @@ export function CertificationSection() {
   return (
     <section
       id="certification"
-      className="relative z-10 scroll-mt-16 px-6 pt-32 pb-28 sm:px-10 lg:px-16"
+      className="relative z-10 scroll-mt-16 px-6 pt-16 pb-16 sm:px-10 sm:pt-24 sm:pb-20 lg:px-16 lg:pt-32 lg:pb-28"
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Heading */}
@@ -35,7 +35,7 @@ export function CertificationSection() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-7">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 sm:gap-7">
           {CERTIFICATIONS.map((cert, idx) => (
             <motion.article
               key={cert.id}

@@ -81,8 +81,8 @@ export function Navbar({ onNavigate }: NavbarProps) {
       {/* Top Scroll Progress Beam */}
       <div className="h-[2px] w-full" style={{ background: 'var(--header-border)' }}>
         <div
-          className="h-full bg-[#c6a87c] will-change-[width]"
-          style={{ width: 'calc(var(--scroll-progress, 0) * 100%)' }}
+          className="h-full w-full origin-left bg-[#c6a87c] will-change-transform"
+          style={{ transform: 'scaleX(var(--scroll-progress, 0))' }}
         />
       </div>
 

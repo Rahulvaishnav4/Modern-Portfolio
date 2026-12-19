@@ -83,9 +83,9 @@ export function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-10 flex min-h-[110vh] items-center px-6 py-24 sm:px-10 lg:px-16"
+      className="relative z-10 flex min-h-0 items-center px-6 py-16 sm:px-10 lg:min-h-[110vh] lg:px-16 lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left side reserved for the 3D character gliding in.
             Just a few quiet static marks around it — no animation/effects. */}
         <div className="relative h-64 lg:col-span-5 lg:h-[420px]" aria-hidden="true">

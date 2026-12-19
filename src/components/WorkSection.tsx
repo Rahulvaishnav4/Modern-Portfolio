@@ -55,7 +55,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
     ORDERED_PROJECTS.find((p) => p.id === selectedId) ?? ORDERED_PROJECTS[0]
 
   return (
-    <section id="work" className="relative z-10 scroll-mt-16 px-6 pt-24 pb-24 sm:px-10 lg:px-16">
+    <section id="work" className="relative z-10 scroll-mt-16 px-6 py-16 sm:px-10 sm:py-24 lg:px-16">
       <div className="mx-auto max-w-6xl">
         <h2 className="text-3xl font-semibold tracking-tight text-stone-100 sm:text-4xl">
           Projects

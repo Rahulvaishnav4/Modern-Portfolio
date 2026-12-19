@@ -42,12 +42,6 @@ body {
   border-radius: 9999px;
 }
 
-/* Subtle film grain for cinematic depth */
-.noise-overlay {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
 /* Marquee animation for preloader */
 @keyframes marquee-scroll {
   0% {
@@ -727,6 +721,150 @@ html.light .about-offset {
 
 html.light .about-stat-line {
   background: #8a6d3b;
+}
+
+/* ---------- Community / social cards ----------
+   Dedicated variables (not Tailwind utilities) so dark + light themes both
+   stay readable — the global light overrides only rewrite base utilities,
+   not hover: variants or inline colours. */
+.social-section {
+  --social-surface: #111113;
+  --social-surface-hover: #171719;
+  --social-border: rgb(255 255 255 / 0.1);
+  --social-border-hover: rgb(255 255 255 / 0.28);
+  --social-title: #fafaf9;
+  --social-muted: #a8a29e;
+  --social-faint: #8a8580;
+  --social-footer-border: rgb(255 255 255 / 0.07);
+  --social-chip-bg: #171719;
+}
+
+html.light .social-section {
+  --social-surface: #ffffff;
+  --social-surface-hover: #fafaf9;
+  --social-border: rgb(28 25 23 / 0.16);
+  --social-border-hover: rgb(28 25 23 / 0.38);
+  --social-title: #1c1917;
+  --social-muted: #57534e;
+  --social-faint: #6f6a63;
+  --social-footer-border: rgb(28 25 23 / 0.1);
+  --social-chip-bg: #ffffff;
+}
+
+.social-card {
+  background: var(--social-surface);
+  border-color: var(--social-border);
+  color: var(--social-muted);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.social-card:hover {
+  background: var(--social-surface-hover);
+  border-color: var(--social-border-hover);
+}
+
+html.light .social-card {
+  box-shadow: 0 10px 30px rgb(28 25 23 / 0.07);
+}
+
+.social-title {
+  color: var(--social-title);
+}
+
+.social-muted-text {
+  color: var(--social-muted);
+}
+
+.social-faint-text {
+  color: var(--social-faint);
+}
+
+/* WA logo disc stays white-with-black-lettering in both themes */
+.social-avatar {
+  background: #f5f5f4;
+  color: #1c1917;
+}
+
+/* Ring around the tiny platform chip matches the card surface */
+.social-chip-ring {
+  border-color: var(--social-surface);
+}
+
+/* Per-card accent text: bright on dark cards, darker shade on white */
+.social-cta {
+  color: var(--social-accent-text);
+}
+
+html.light .social-cta {
+  color: var(--social-accent-text-light);
+}
+
+.social-arrow {
+  color: var(--social-faint);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-card:hover .social-arrow {
+  color: var(--social-title);
+  transform: translate(2px, -2px);
+}
+
+.social-card:focus-visible .social-arrow {
+  color: var(--social-title);
+}
+
+.social-footer {
+  border-top: 1px solid var(--social-footer-border);
+}
+
+.social-divider-track {
+  background: var(--social-border);
+}
+
+.social-collab-chip {
+  border: 1px solid var(--social-border);
+  background: var(--social-chip-bg);
+  color: var(--social-title);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.social-collab-chip:hover {
+  border-color: rgb(198 168 124 / 0.55);
+}
+
+/* ---------- Contact buttons ----------
+   Solid on phones (the 3D artifact sits behind this section, so translucent
+   pills showed it through), glassy from sm up. Explicit colours for both
+   themes — the light overrides can't be trusted for bg + text pairs. */
+.contact-btn {
+  background: #171719;
+  border-color: rgb(255 255 255 / 0.12);
+  color: #f5f5f4;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.contact-btn:hover {
+  border-color: rgb(198 168 124 / 0.55);
+}
+
+html.light .contact-btn {
+  background: #ffffff;
+  border-color: rgb(28 25 23 / 0.16);
+  color: #1c1917;
+  box-shadow: 0 6px 18px rgb(28 25 23 / 0.08);
+}
+
+@media (min-width: 640px) {
+  .contact-btn {
+    background: rgb(255 255 255 / 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  html.light .contact-btn {
+    background: rgb(28 25 23 / 0.045);
+    box-shadow: none;
+  }
 }
 
 /* ---------- Mines game (liquid glass) ---------- */

@@ -202,9 +202,9 @@ export function ContactSection() {
     <footer
       ref={sectionRef}
       id="contact"
-      className="relative z-10 flex min-h-[95vh] flex-col justify-between px-6 pt-32 pb-10 sm:px-10 lg:px-16"
+      className="relative z-10 flex min-h-0 scroll-mt-24 flex-col justify-between px-6 pt-24 pb-10 sm:px-10 sm:pt-32 lg:min-h-[95vh] lg:px-16"
     >
-      <div className="mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <div className="mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left Futuristic Contact CTA */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -216,7 +216,7 @@ export function ContactSection() {
           <span className="font-mono text-xs uppercase tracking-[0.28em] text-[#c6a87c]">
             07 // Initiate Contact
           </span>
-          <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h2 className="mt-4 font-display text-[2rem] font-extrabold uppercase leading-[1.05] tracking-tight text-white sm:text-5xl sm:leading-[0.95] lg:text-6xl">
             Let&apos;s Build
             <span className="block text-gradient-cyber">Something Iconic</span>
           </h2>
@@ -226,7 +226,7 @@ export function ContactSection() {
           </p>
 
           {/* Name-only contact buttons */}
-          <div className="mt-8 flex max-w-xl flex-wrap gap-2.5">
+          <div className="mt-6 flex max-w-xl flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap">
             {contactButtons.map((button, idx) => {
               const Icon = button.icon
               const isExternal = button.href.startsWith('http')
@@ -241,7 +241,7 @@ export function ContactSection() {
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: 0.45, delay: idx * 0.06 }}
                   whileHover={{ y: -3 }}
-                  className="group relative inline-flex h-12 items-center gap-2.5 overflow-hidden rounded-xl border border-white/12 bg-white/[0.04] px-5 text-[15px] font-semibold text-stone-100 backdrop-blur-md transition-[border-color,background-color] duration-300 hover:border-[#c6a87c]/50 hover:bg-white/[0.07] focus-visible:ring-2 focus-visible:ring-[#c6a87c]/70 focus-visible:outline-none"
+                  className="contact-btn group relative inline-flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl border px-5 text-[15px] font-semibold focus-visible:ring-2 focus-visible:ring-[#c6a87c]/70 focus-visible:outline-none sm:w-auto sm:justify-start"
                 >
                   {/* Top-border line that sweeps in on hover */}
                   <span
@@ -267,7 +267,7 @@ export function ContactSection() {
           transition={{ duration: 0.7, delay: 0.12 }}
           className="lg:col-span-6"
         >
-          <div className="rounded-3xl border border-white/12 bg-[#0b0a15]/82 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-white/20 sm:p-8">
+          <div className="rounded-3xl border border-white/12 bg-[#0b0a15]/85 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-white/20 sm:bg-[#0b0a15]/82 sm:p-8">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
@@ -453,7 +453,7 @@ export function ContactSection() {
       </div>
 
       {/* Bottom Footer Bar */}
-      <div className="mx-auto mt-16 flex w-full max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+      <div className="mx-auto mt-10 flex w-full max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:mt-16 sm:flex-row">
         <p>
           Designed &amp; Engineered by{' '}
           <span className="text-slate-300">{PROFILE.firstName} {PROFILE.lastName}</span>

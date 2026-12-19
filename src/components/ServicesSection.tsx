@@ -22,12 +22,12 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative z-10 flex min-h-[125vh] items-center px-6 py-24 sm:px-10 lg:px-16"
+      className="relative z-10 flex min-h-0 items-center px-6 py-16 sm:px-10 lg:min-h-[125vh] lg:px-16 lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:items-center">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
         {/* Left side: Editorial "WHAT I DO" aligned around 3D Workstation */}
         <div className="flex flex-col justify-end lg:col-span-6 lg:min-h-[540px]">
-          <div className="h-[395px] sm:h-96 lg:h-80" aria-hidden="true" />
+          <div className="h-60 sm:h-72 lg:h-80" aria-hidden="true" />
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

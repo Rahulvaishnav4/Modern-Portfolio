@@ -8,6 +8,13 @@ interface WorkstationProps {
   deskModeRef: { current: number }
 }
 
+// Hoisted so the per-frame lerps below don't allocate Color objects
+const TARGET_COLORS = {
+  frontend: new THREE.Color('#7d9dbd'),
+  backend: new THREE.Color('#b07a5f'),
+  default: new THREE.Color('#a89a86'),
+} as const
+
 export function Workstation({ deskModeRef }: WorkstationProps) {
   const groupRef = useRef<THREE.Group>(null)
   const holoCubeRef = useRef<THREE.Mesh>(null)
@@ -41,32 +48,33 @@ export function Workstation({ deskModeRef }: WorkstationProps) {
     const t = state.clock.elapsedTime
     const desk = deskModeRef.current
 
+    let isVisible = false
     if (groupRef.current) {
       const vis = THREE.MathUtils.smoothstep(desk, 0.04, 0.55)
-      groupRef.current.visible = vis > 0.01
+      isVisible = vis > 0.01
+      groupRef.current.visible = isVisible
       // Rise smoothly into place as camera pulls out into What I Do
       groupRef.current.position.y = THREE.MathUtils.lerp(-1.5, 0, vis)
       groupRef.current.scale.setScalar(0.75 + vis * 0.25)
     }
 
-    // Update live curved monitor canvas texture
-    monitorController.update(t, scrollSceneState.monitorTheme)
+    // Update live curved monitor canvas texture — only when on screen
+    // (incl. the parent stage being hidden after workstation exit);
+    // redrawing/uploading the 1024x480 canvas while hidden is pure waste
+    if (isVisible && scrollSceneState.workstationExit < 0.99) {
+      monitorController.update(t, scrollSceneState.monitorTheme)
+    }
 
     // Dynamic monitor glow & LED strip tint matching hovered Frontend / Backend card
-    const targetHex =
-      scrollSceneState.monitorTheme === 'backend'
-        ? '#b07a5f'
-        : scrollSceneState.monitorTheme === 'frontend'
-          ? '#7d9dbd'
-          : '#a89a86'
+    const targetColor = TARGET_COLORS[scrollSceneState.monitorTheme]
 
     if (screenLightRef.current) {
-      screenLightRef.current.color.lerp(new THREE.Color(targetHex), 0.1)
+      screenLightRef.current.color.lerp(targetColor, 0.1)
       screenLightRef.current.intensity = (1.6 + Math.sin(t * 2.5) * 0.2) * desk
     }
     if (ledStripMatRef.current) {
-      ledStripMatRef.current.color.lerp(new THREE.Color(targetHex), 0.1)
-      ledStripMatRef.current.emissive.lerp(new THREE.Color(targetHex), 0.1)
+      ledStripMatRef.current.color.lerp(targetColor, 0.1)
+      ledStripMatRef.current.emissive.lerp(targetColor, 0.1)
     }
 
     // Floating holographic desk cube

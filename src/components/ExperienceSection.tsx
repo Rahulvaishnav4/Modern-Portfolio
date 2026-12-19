@@ -71,7 +71,7 @@ export function ExperienceSection() {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative z-10 scroll-mt-16 px-6 py-24 sm:px-10 lg:px-16"
+      className="relative z-10 scroll-mt-16 px-6 py-16 sm:px-10 sm:py-24 lg:px-16"
     >
       <div className="mx-auto max-w-5xl">
         {/* Compact heading (Framer entrance) */}

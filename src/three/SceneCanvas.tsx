@@ -5,7 +5,6 @@ import * as THREE from 'three'
 import type { TechItem } from '../data/portfolio'
 import { pointerState } from '../hooks/usePointer'
 import { scrollSceneState } from '../hooks/useScrollMetrics'
-import { AmbientParticles } from './AmbientParticles'
 import { CharacterStage } from './CharacterStage'
 import { TechStackSpheres } from './TechStackSpheres'
 import { ContactArtifact } from './ContactArtifact'
@@ -228,7 +227,7 @@ export function SceneCanvas({ onSceneReady, onHoverTech }: SceneCanvasProps) {
       <div className="scene-canvas fixed inset-0 z-0 pointer-events-none transition-opacity duration-700">
         <Canvas
           shadows
-          dpr={[1, 2]}
+          dpr={[1, 1.75]}
           camera={{ position: [0, 1.56, 2.55], fov: 42, near: 0.1, far: 45 }}
           gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
           onCreated={() => {
@@ -243,7 +242,6 @@ export function SceneCanvas({ onSceneReady, onHoverTech }: SceneCanvasProps) {
           <Suspense fallback={null}>
             <StudioLighting light={light} />
             <CameraRig />
-            <AmbientParticles />
             <CharacterStage />
             <TechStackSpheres onHoverTech={onHoverTech} />
             <ContactArtifact />

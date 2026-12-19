@@ -10,11 +10,14 @@ interface TechStackSectionProps {
 
 export function TechStackSection({ hoveredTech }: TechStackSectionProps) {
   const sectionRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     sectionRefs.techStack = sectionRef.current
+    sectionRefs.techStackStage = stageRef.current
     return () => {
       sectionRefs.techStack = null
+      sectionRefs.techStackStage = null
     }
   }, [])
 
@@ -27,7 +30,7 @@ export function TechStackSection({ hoveredTech }: TechStackSectionProps) {
       ref={sectionRef}
       id="tech-stack"
       onClick={triggerScatter}
-      className="relative z-10 flex min-h-[112vh] flex-col items-center justify-between px-6 py-24 sm:px-10 lg:px-16 cursor-pointer"
+      className="relative z-10 flex min-h-0 flex-col items-center justify-between px-6 py-16 sm:px-10 lg:min-h-[112vh] lg:px-16 lg:py-24 cursor-pointer"
     >
       {/* Top label & Scatter pulse control */}
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
@@ -36,7 +39,10 @@ export function TechStackSection({ hoveredTech }: TechStackSectionProps) {
             06 // Interactive Physics Cluster
           </span>
           <p className="mt-1 text-xs text-slate-400">
-            Move cursor to repel spheres • Click anywhere here to scatter impulse
+            <span className="hidden sm:inline">
+              Move cursor to repel spheres • Click anywhere here to scatter impulse
+            </span>
+            <span className="sm:hidden">Tap anywhere here to scatter the spheres</span>
           </p>
         </div>
 
@@ -54,13 +60,13 @@ export function TechStackSection({ hoveredTech }: TechStackSectionProps) {
       </div>
 
       {/* Center Giant Typographic Backdrop Behind 3D Floating Spheres */}
-      <div className="relative my-auto flex w-full max-w-6xl flex-col items-center justify-center py-24 select-none">
+      <div ref={stageRef} className="relative my-auto flex w-full max-w-6xl flex-col items-center justify-center py-14 select-none sm:py-20 lg:py-24">
         <h2 className="text-center font-display text-5xl font-extrabold uppercase tracking-tight text-white/12 sm:text-7xl md:text-8xl lg:text-9xl">
           MY TECHSTACK
         </h2>
 
         {/* Dynamic Hovered Sphere HUD Tooltip */}
-        <div className="mt-52 h-20 flex items-center justify-center pointer-events-none">
+        <div className="mt-36 h-20 flex items-center justify-center pointer-events-none sm:mt-44 lg:mt-52">
           <AnimatePresence mode="wait">
             {hoveredTech ? (
               <motion.div
@@ -97,7 +103,8 @@ export function TechStackSection({ hoveredTech }: TechStackSectionProps) {
                 exit={{ opacity: 0 }}
                 className="rounded-full border border-white/12 bg-[#090912]/85 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300 backdrop-blur-md"
               >
-                Hover any 3D sphere to inspect capability
+                <span className="hidden sm:inline">Hover any 3D sphere to inspect capability</span>
+                <span className="sm:hidden">Tap anywhere to scatter the spheres</span>
               </motion.p>
             )}
           </AnimatePresence>

@@ -32,7 +32,6 @@ export function TechStackSpheres({ onHoverTech }: TechStackSpheresProps) {
   const lastHoveredIdRef = useRef<string | null>(null)
 
   const { size, camera } = useThree()
-  const isCompact = size.width < 768
 
   // Reusable scratch vectors (zero per-frame allocations)
   const scratch = useMemo(
@@ -43,6 +42,8 @@ export function TechStackSpheres({ onHoverTech }: TechStackSpheresProps) {
       ndc: new THREE.Vector2(),
       lookQuat: new THREE.Quaternion(),
       euler: new THREE.Euler(),
+      center: new THREE.Vector3(),
+      oc: new THREE.Vector3(),
     }),
     [],
   )
@@ -101,7 +102,12 @@ export function TechStackSpheres({ onHoverTech }: TechStackSpheresProps) {
     // Align 3D cluster seamlessly with #tech-stack section vertical scroll position
     const worldHalfHeight = 2.0
     groupRef.current.position.y = scrollSceneState.techStackViewportY * worldHalfHeight
-    const clusterScale = isCompact ? 0.66 : 1.0
+    // Fit the cluster to the visible width: at distance ~5.2 with fov 42 the
+    // half-width on screen is worldHalfHeight * aspect, so portrait phones
+    // (aspect ~0.5) need a much smaller cluster or most spheres sit
+    // off-screen left/right. Landscape/desktop clamps back to 1.
+    const aspect = size.width / Math.max(size.height, 1)
+    const clusterScale = THREE.MathUtils.clamp(aspect * 0.72, 0.38, 1)
     groupRef.current.scale.setScalar(clusterScale * (0.85 + vis * 0.15))
 
     // Handle scatter impulse button / click
@@ -123,16 +129,38 @@ export function TechStackSpheres({ onHoverTech }: TechStackSpheresProps) {
       (pointerState.smoothY * worldHalfHeight - groupRef.current.position.y) / clusterScale
     scratch.pointerWorld.set(pointerLocalX, pointerLocalY, 0.35)
 
-    // Raycast for hovered tech sphere HUD tooltip
+    // Hovered tech sphere for the HUD tooltip. Analytic ray-sphere test
+    // instead of Raycaster.intersectObjects against the 36x36-segment
+    // meshes every frame: same nearest-hit result (the group only
+    // translates/ uniformly scales, spheres are spheres) at ~zero cost.
     let hoveredIndex = -1
     if (pointerState.active && vis > 0.35) {
       scratch.ndc.set(pointerState.x, pointerState.y)
       scratch.raycaster.setFromCamera(scratch.ndc, camera)
-      const activeMeshes = meshRefs.current.filter((m): m is THREE.Mesh => m !== null)
-      const hits = scratch.raycaster.intersectObjects(activeMeshes, false)
-      if (hits.length > 0) {
-        const hitMesh = hits[0].object
-        hoveredIndex = meshRefs.current.indexOf(hitMesh as THREE.Mesh)
+      const { origin, direction } = scratch.raycaster.ray
+      const groupScale = groupRef.current.scale.x
+      const groupY = groupRef.current.position.y
+      let closestT = Infinity
+      for (let i = 0; i < bodies.length; i++) {
+        const mesh = meshRefs.current[i]
+        if (!mesh) continue
+        const b = bodies[i]
+        scratch.center.set(
+          b.pos.x * groupScale,
+          groupY + b.pos.y * groupScale,
+          b.pos.z * groupScale,
+        )
+        scratch.oc.subVectors(scratch.center, origin)
+        const tca = scratch.oc.dot(direction)
+        if (tca <= 0) continue
+        const r = b.radius * groupScale * mesh.scale.x
+        const d2 = scratch.oc.lengthSq() - tca * tca
+        if (d2 > r * r) continue
+        const tHit = tca - Math.sqrt(r * r - d2)
+        if (tHit > 0 && tHit < closestT) {
+          closestT = tHit
+          hoveredIndex = i
+        }
       }
     }
 
